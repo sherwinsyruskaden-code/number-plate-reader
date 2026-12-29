@@ -1,0 +1,149 @@
+/* Two real moments. Dark is a wet road at night: petrol sky, sodium lamps, first light on the
+   horizon. Light is the dawn after it. Status follows the lamps: confirmed is lit green,
+   uncertain is sodium, unreadable is a lamp that is off. */
+@property --fill {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
+}
+@property --fill-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #fff;
+}
+@property --text {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000;
+}
+@property --mx {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -900px;
+}
+@property --my {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -900px;
+}
+
+:root {
+  /* The panels are already dark here, so browsers must not darken the page again. */
+  color-scheme: only light;
+  --fill: #fbfcf8e0;
+  --fill-2: #f1f5f0e6;
+  --solid: #fafbf7;
+  --well: #17404a0d;
+  --well-2: #17404a1a;
+  --rim: #ffffff80;
+  --rim-lit: #ffffff;
+  --rim-glow: #ff9f5a;
+  --line: #14363e1f;
+  --line-2: #14363e40;
+
+  --text: #0d2328;
+  --muted: #38515a;
+  --faint: #4d646b;
+
+  --action: #0c3d47;
+  --action-2: #14525f;
+  --action-ink: #fdf8ef;
+  --accent: #b23a22;
+  --accent-soft: #e2674a24;
+  --confirmed: #0a6d4b;
+  --confirmed-lamp: #17a878;
+  --uncertain: #8a4b00;
+  --uncertain-lamp: #f29a2e;
+  --unreadable: #55686d;
+  --unreadable-lamp: #a9b8b8;
+  --danger: #ad2a1e;
+  --shadow: 0 1px 1px #14363e14, 0 18px 40px -18px #14363e47;
+  --deep-shadow: 0 40px 90px -20px #14363e73, 0 4px 14px #14363e29;
+  --edge: #dce6e0;
+  --sky: linear-gradient(
+    #c3d9d6,
+    #e3ebe2 38%,
+    #ffd9b4 50%,
+    #dbe5df 62%,
+    #d5e0dc
+  );
+
+  --font:
+    "Mona Sans Variable", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --plate: "Barlow Semi Condensed", "Bahnschrift", sans-serif;
+  --mono: "Overpass Mono Variable", "Cascadia Mono", Consolas, monospace;
+
+  --r: 24px;
+  --r-in: 14px;
+  --r-s: 10px;
+  --rail: 136px;
+  --gutter: 32px;
+  --gap: 20px;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring: linear(
+    0,
+    0.32 9%,
+    0.72 19%,
+    0.98 29%,
+    1.07 38%,
+    1.075 45%,
+    1.03 58%,
+    0.996 72%,
+    1
+  );
+}
+:root[data-theme="dark"],
+:root[data-theme="light"]
+  :is(.glass, .sheet, .subnav, .toasts > div, .tools .ghost, .processing-pill) {
+  color-scheme: dark;
+  --fill: #0d181be0;
+  --fill-2: #122126e6;
+  --solid: #101c20;
+  --well: #cfeee80d;
+  --well-2: #cfeee81c;
+  --rim: #c4e4de1f;
+  --rim-lit: #ffe6c4;
+  --rim-glow: #ff9d4d;
+  --line: #cfeee81c;
+  --line-2: #cfeee83d;
+
+  --text: #f0f4ee;
+  --muted: #b3c4c1;
+  --faint: #97aaa8;
+
+  --action: #f7e4cb;
+  --action-2: #fff3e0;
+  --action-ink: #1c1509;
+  --accent: #ff9c82;
+  --accent-soft: #ff9c8226;
+  --confirmed: #74dcae;
+  --confirmed-lamp: #5fe3ab;
+  --uncertain: #ffbd66;
+  --uncertain-lamp: #ffa938;
+  --unreadable: #a3b3b3;
+  --unreadable-lamp: #52666a;
+  --danger: #ff8d7c;
+  --shadow: 0 1px 1px #0006, 0 24px 50px -20px #000c;
+  --deep-shadow: 0 50px 110px -20px #000, 0 4px 16px #0009;
+  --edge: #0a1315;
+  --sky: linear-gradient(
+    #060d10,
+    #0c2529 40%,
+    #7a3d18 50%,
+    #0b1a1c 58%,
+    #080f11
+  );
+}
+/* Dawn keeps the pale sky and puts everything you work with on warm dark glass. */
+:root[data-theme="light"]
+  :is(.glass, .sheet, .subnav, .toasts > div, .tools .ghost, .processing-pill) {
+  --fill: #2a2a27f2;
+  --fill-2: #252723f2;
+  --solid: #292a27;
+  --rim: #fff3e02b;
+  --action: #14606f;
+  --action-2: #1a7587;
+  --action-ink: #f6fbf9;
+  --shadow: 0 24px 50px -24px #14363e8c;
+  color: var(--text);
+}

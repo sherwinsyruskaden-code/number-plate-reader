@@ -1,0 +1,14 @@
+ultralytics
+rapidocr_onnxruntime
+open-image-models
+fastapi
+uvicorn
+sqlalchemy
+psycopg[binary]
+python-multipart
+pytest
+httpx
+playwright
+ruff
+pyarrow
+lap

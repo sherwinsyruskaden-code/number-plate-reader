@@ -1,0 +1,303 @@
+/* Depth. Going into something passes through the old layer towards one that was further away;
+   coming back does the opposite; neighbours slide past at one depth. */
+:root {
+  view-transition-name: none;
+  --old-z: 0px;
+  --old-x: 0px;
+  --new-z: -70px;
+  --new-x: 0px;
+}
+:root[data-depth="in"] {
+  --old-z: 190px;
+  --new-z: -260px;
+}
+:root[data-depth="out"] {
+  --old-z: -260px;
+  --new-z: 150px;
+}
+:root[data-depth="on"] {
+  --old-x: -90px;
+  --old-z: -120px;
+  --new-x: 110px;
+}
+:root[data-depth="back"] {
+  --old-x: 90px;
+  --old-z: -120px;
+  --new-x: -110px;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(view) {
+  transform-origin: 50% calc(45vh - var(--from-y, 0px));
+  animation: leave 0.2s ease-out both;
+}
+::view-transition-old(dock) {
+  animation-duration: 0.2s;
+}
+::view-transition-group(subject) {
+  z-index: 5;
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.3, 1.18, 0.4, 1);
+}
+::view-transition-old(subject),
+::view-transition-new(subject) {
+  height: 100%;
+  overflow: clip;
+  border-radius: 14px;
+  object-fit: contain;
+  animation-duration: 0.18s;
+}
+@keyframes leave {
+  from {
+    transform: perspective(1200px);
+  }
+  60% {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(var(--old-x), 0, var(--old-z));
+  }
+}
+
+/* Layers arrive one behind the other. Runs when a page is mounted, never on a data refresh. */
+.view > *,
+:is(.sighting, .desk, .investigate, .evidence) > * {
+  animation: arrive 0.24s var(--out) backwards;
+}
+.view > :nth-child(2),
+.sighting > :nth-child(2) {
+  animation-delay: 0.02s;
+}
+.view > :nth-child(3),
+.sighting > :nth-child(3) {
+  animation-delay: 0.04s;
+}
+.view > :nth-child(n + 4),
+.sighting > :nth-child(n + 4) {
+  animation-delay: 0.05s;
+}
+/* Rows are for aiming at, so the table holds still and only its pictures come forward. */
+.view > .panel:has(.hits):only-child,
+.view > .panel:has(.filters) {
+  animation-name: appear;
+}
+.hits img {
+  animation: forward 0.32s var(--out) backwards;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes forward {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(var(--new-x), 0, var(--new-z));
+  }
+}
+
+/* First light: the horizon rises, then glass comes forward out of it. */
+.arriving {
+  --new-z: -420px;
+}
+.arriving .view > * {
+  animation-duration: 1s;
+}
+.arriving .view > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+.arriving .view > :nth-child(3) {
+  animation-delay: 0.22s;
+}
+.arriving .view > :nth-child(n + 4) {
+  animation-delay: 0.32s;
+}
+.arriving .dock {
+  animation: dock 0.9s 0.1s var(--spring) backwards;
+}
+.arriving .spectrum .stat::before {
+  animation: strike 0.9s var(--out) backwards;
+}
+.arriving .spectrum .confirmed::before {
+  animation-delay: 0.5s;
+}
+.arriving .spectrum .uncertain::before {
+  animation-delay: 0.62s;
+}
+.arriving .spectrum .unreadable::before {
+  animation-delay: 0.74s;
+}
+@keyframes dock {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+/* A discharge lamp catches, dips and holds. */
+@keyframes strike {
+  0% {
+    opacity: 0.1;
+    transform: scaleX(0.02);
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.45;
+  }
+}
+
+/* Cards lean towards the pointer. */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--out);
+}
+[data-tilt]:hover {
+  transition-duration: 0.12s;
+}
+
+/* The whole room dims or brightens together with the light field. */
+:root {
+  transition:
+    --fill 0.7s,
+    --fill-2 0.7s,
+    --text 0.45s;
+}
+
+.sheet {
+  opacity: 0;
+  transform: perspective(1200px) translateZ(-160px);
+  transition:
+    opacity 0.2s,
+    transform 0.36s var(--out),
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+.sheet.drawer {
+  transform: perspective(1200px) translateX(80px) rotateY(-9deg);
+  transform-origin: 100% 50%;
+}
+.sheet[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .sheet[open] {
+    opacity: 0;
+    transform: perspective(1200px) translateZ(-160px);
+  }
+  .sheet.drawer[open] {
+    transform: perspective(1200px) translateX(80px) rotateY(-9deg);
+  }
+}
+.sheet::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.24s,
+    overlay 0.24s allow-discrete,
+    display 0.24s allow-discrete;
+}
+.sheet[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@keyframes toast {
+  from {
+    opacity: 0;
+    transform: perspective(600px) translate3d(0, 24px, -120px);
+  }
+}
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+@keyframes sweep {
+  to {
+    background-position: -220% 0;
+  }
+}
+@keyframes develop {
+  from {
+    opacity: 0.2;
+    scale: 1.05;
+  }
+}
+
+@keyframes converge {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+@keyframes sweep {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes pull {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .slide {
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --fill: var(--solid) !important;
+    --fill-2: var(--solid) !important;
+  }
+}
+@media print {
+  .topbar,
+  .backdrop,
+  .page-head,
+  button,
+  .filters {
+    display: none !important;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .glass {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

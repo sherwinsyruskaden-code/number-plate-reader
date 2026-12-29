@@ -1,0 +1,330 @@
+@media (max-width: 1280px) {
+  .rack ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .job {
+    grid-template-columns: 180px minmax(0, 1fr) 110px;
+  }
+  .job .count {
+    justify-self: start;
+  }
+  .job .actions {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .investigate {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .stats {
+    flex-wrap: wrap;
+    row-gap: 20px;
+  }
+}
+@media (max-width: 1000px) {
+  .investigate {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "timeline" "now" "tracks" "inspector";
+  }
+  .inspector {
+    contain: none;
+  }
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .decide {
+    position: relative;
+    top: 0;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --rail: 12px;
+    --gutter: 12px;
+    --gap: 14px;
+    --r: 20px;
+  }
+  body {
+    font-size: 14.5px;
+  }
+  h1 {
+    font-size: 27px;
+  }
+  main {
+    padding-bottom: 118px;
+  }
+  .topbar {
+    height: 60px;
+  }
+  .tools {
+    top: 10px;
+    gap: 4px;
+  }
+  .tools .button.primary {
+    width: 40px;
+    min-height: 40px;
+    margin-left: 4px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 0;
+    gap: 0;
+  }
+  .processing-pill {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  nav.dock {
+    top: auto;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    right: 12px;
+    grid-template-columns: repeat(4, 1fr);
+    width: auto;
+    translate: none;
+    border-radius: 26px;
+    box-shadow: var(--deep-shadow);
+  }
+  /* Here content passes underneath, so the dock is thicker glass. */
+  .dock.glass {
+    --fill: #0d181be0;
+    backdrop-filter: blur(14px) saturate(1.6);
+  }
+  .dock a {
+    height: 54px;
+    gap: 3px;
+  }
+  .page-head {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 12px;
+    padding: 12px 2px 14px;
+  }
+  .page-head h1 {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 40px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  .two,
+  .beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .flow {
+    grid-template-columns: 72px minmax(0, 1fr) 84px;
+    height: 340px;
+    font-size: 11.5px;
+  }
+  .flow-to li a {
+    gap: 7px;
+    padding-left: 7px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-inline: 2px;
+  }
+  .stat {
+    min-width: 0;
+    padding-inline: 14px;
+  }
+  .stats:not(.spectrum) strong {
+    font-size: 24px;
+  }
+  .stat:nth-child(odd) {
+    box-shadow: none;
+  }
+  .rack ol {
+    display: flex;
+    margin: 0 -14px;
+    padding: 0 14px 6px;
+    overflow-x: auto;
+  }
+  .rack li {
+    flex: 0 0 168px;
+  }
+  .rack .slide {
+    height: 96px;
+  }
+  .drop:is(label) {
+    gap: 18px;
+    padding: 16px;
+  }
+  label.drop b {
+    font-size: 18px;
+  }
+  .aperture {
+    width: 56px;
+    height: 56px;
+  }
+  .job {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 10px 14px;
+    align-items: start;
+  }
+  .job > :not(.thumb, .about) {
+    grid-column: 1 / -1;
+  }
+  .job .tag,
+  .job .count {
+    grid-column: auto;
+  }
+  .library.grid-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid-view .job {
+    grid-template-columns: 1fr auto;
+  }
+  .shelf input[type="search"] {
+    width: 190px;
+  }
+  .filters > *,
+  .filters input[type="search"] {
+    width: 100%;
+  }
+  .filters select {
+    flex: 1;
+    min-width: 0;
+  }
+  /* Rows become cards; the sort buttons stay as a row above them. */
+  .hits,
+  .hits :is(thead, tbody) {
+    display: block;
+  }
+  .hits thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hits th {
+    display: none;
+    padding: 0 0 8px;
+  }
+  .hits th.sortable {
+    display: block;
+  }
+  .hits .sort {
+    min-height: 36px;
+    margin: 0;
+    background: var(--well);
+  }
+  .hits tbody tr {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "crop plate pick"
+      "crop status at"
+      "from from open";
+    gap: 6px 12px;
+    align-items: center;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .hits td {
+    width: auto !important;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  .hits .c-crop {
+    grid-area: crop;
+  }
+  .hits img {
+    width: 132px;
+    height: 58px;
+  }
+  .hits .c-plate {
+    grid-area: plate;
+  }
+  .hits .c-status {
+    grid-area: status;
+  }
+  .hits .c-score {
+    display: none;
+  }
+  .hits .c-from {
+    grid-area: from;
+  }
+  .hits .c-at {
+    grid-area: at;
+  }
+  .hits .c-open {
+    grid-area: open;
+  }
+  .hits .c-pick {
+    grid-area: pick;
+  }
+  .hits .c-pick label {
+    margin: -8px;
+  }
+  .profile-hero {
+  }
+  .profile-head > :is(.button, button) {
+    flex: 1 1 44%;
+  }
+  .profile-head .grow {
+    display: none;
+  }
+  .identity > .crop,
+  .subject > .crop {
+    height: 170px;
+  }
+  .glyphs > span {
+    flex-basis: 54px;
+  }
+  .glyphs b {
+    font-size: 32px;
+  }
+  .disagree :is(th, td) {
+    padding-inline: 4px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  .disagree td button {
+    min-width: 52px;
+    padding-inline: 10px;
+  }
+  .disagree .meter > span {
+    display: none;
+  }
+  .toolbar {
+    position: static;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .toolbar select {
+    max-width: 100%;
+  }
+  .transport {
+    padding: 8px 10px;
+  }
+  .transport output {
+    font-size: 21px;
+    margin-left: 6px;
+  }
+  .transport label {
+    margin-left: 6px;
+  }
+  .player {
+    border-radius: 16px;
+  }
+  .timeline-panel .actions {
+    width: 100%;
+  }
+  .timeline-panel .segmented {
+    flex: 1;
+  }
+  .timeline-panel .segmented button {
+    flex: 1;
+    padding: 2px 6px;
+  }
+  .toasts {
+    right: 12px;
+    left: 12px;
+    bottom: 104px;
+  }
+}

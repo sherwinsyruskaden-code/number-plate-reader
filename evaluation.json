@@ -1,0 +1,453 @@
+{
+  "detectors": [
+    {
+      "dataset": "Kedarsai scenes",
+      "model": "YOLOv9-s",
+      "images": 134,
+      "boxes": 248,
+      "ap": 0.8859,
+      "precision": 0.9071,
+      "recall": 0.8266,
+      "ms": 58.4
+    },
+    {
+      "dataset": "Kedarsai scenes",
+      "model": "YOLOv9-s tiled",
+      "images": 134,
+      "boxes": 248,
+      "ap": 0.6185,
+      "precision": 0.4847,
+      "recall": 0.8952,
+      "ms": 222.4
+    },
+    {
+      "dataset": "Kedarsai scenes",
+      "model": "YOLO11n Gujarat",
+      "images": 134,
+      "boxes": 248,
+      "ap": 0.2188,
+      "precision": 0.7234,
+      "recall": 0.1371,
+      "ms": 71.7
+    },
+    {
+      "dataset": "dataclusterlabs",
+      "model": "pretrained YOLOv9-s 608",
+      "images": 47,
+      "boxes": 52,
+      "ap": 0.918,
+      "precision": 0.918,
+      "recall": 0.865
+    },
+    {
+      "dataset": "dataclusterlabs",
+      "model": "fine-tuned YOLO11n",
+      "images": 47,
+      "boxes": 52,
+      "ap": 0.53,
+      "precision": 0.913,
+      "recall": 0.404
+    },
+    {
+      "dataset": "deepakat002",
+      "model": "pretrained YOLOv9-s 608",
+      "images": 160,
+      "boxes": 260,
+      "ap": 0.313,
+      "precision": 0.638,
+      "recall": 0.319
+    },
+    {
+      "dataset": "deepakat002",
+      "model": "fine-tuned YOLO11n",
+      "images": 160,
+      "boxes": 260,
+      "ap": 0.061,
+      "precision": 0.889,
+      "recall": 0.031
+    },
+    {
+      "dataset": "gujarat-val",
+      "model": "pretrained YOLOv9-s 608",
+      "images": 71,
+      "boxes": 73,
+      "ap": 0.94,
+      "precision": 0.854,
+      "recall": 0.959
+    },
+    {
+      "dataset": "gujarat-val",
+      "model": "fine-tuned YOLO11n",
+      "images": 71,
+      "boxes": 73,
+      "ap": 1.0,
+      "precision": 1.0,
+      "recall": 0.986
+    }
+  ],
+  "ocr": [
+    {
+      "method": "Review",
+      "video": "p30381636",
+      "total": 17,
+      "exact": 12,
+      "confirmed": 9,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 352
+    },
+    {
+      "method": "Review",
+      "video": "p30628022",
+      "total": 2,
+      "exact": 2,
+      "confirmed": 1,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 68
+    },
+    {
+      "method": "Review",
+      "video": "p5009674",
+      "total": 3,
+      "exact": 3,
+      "confirmed": 1,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 118
+    },
+    {
+      "method": "Single line",
+      "video": "p30381636",
+      "total": 17,
+      "exact": 8,
+      "confirmed": 8,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 352
+    },
+    {
+      "method": "Single line",
+      "video": "p30628022",
+      "total": 2,
+      "exact": 2,
+      "confirmed": 1,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 68
+    },
+    {
+      "method": "Single line",
+      "video": "p5009674",
+      "total": 3,
+      "exact": 3,
+      "confirmed": 1,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 118
+    },
+    {
+      "method": "Deskew",
+      "video": "p30381636",
+      "total": 17,
+      "exact": 12,
+      "confirmed": 9,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 352
+    },
+    {
+      "method": "Deskew",
+      "video": "p30628022",
+      "total": 2,
+      "exact": 2,
+      "confirmed": 1,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 68
+    },
+    {
+      "method": "Deskew",
+      "video": "p5009674",
+      "total": 3,
+      "exact": 3,
+      "confirmed": 0,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 118
+    },
+    {
+      "method": "Adaptive",
+      "video": "p30381636",
+      "total": 17,
+      "exact": 12,
+      "confirmed": 9,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 352
+    },
+    {
+      "method": "Adaptive",
+      "video": "p30628022",
+      "total": 2,
+      "exact": 2,
+      "confirmed": 1,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 68
+    },
+    {
+      "method": "Adaptive",
+      "video": "p5009674",
+      "total": 3,
+      "exact": 3,
+      "confirmed": 1,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 118
+    },
+    {
+      "method": "Tesseract 5",
+      "video": "p30381636",
+      "total": 17,
+      "exact": 5,
+      "confirmed": 1,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 352
+    },
+    {
+      "method": "Tesseract 5",
+      "video": "p30628022",
+      "total": 2,
+      "exact": 0,
+      "confirmed": 0,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 68
+    },
+    {
+      "method": "Tesseract 5",
+      "video": "p5009674",
+      "total": 3,
+      "exact": 1,
+      "confirmed": 0,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 118
+    },
+    {
+      "method": "Motion bridge",
+      "video": "p30381636",
+      "total": 17,
+      "exact": 12,
+      "confirmed": 9,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 352
+    },
+    {
+      "method": "Motion bridge",
+      "video": "p30628022",
+      "total": 2,
+      "exact": 2,
+      "confirmed": 1,
+      "unknown": 1,
+      "contradictions": 0,
+      "reads": 70
+    },
+    {
+      "method": "Motion bridge",
+      "video": "p5009674",
+      "total": 3,
+      "exact": 3,
+      "confirmed": 1,
+      "unknown": 0,
+      "contradictions": 0,
+      "reads": 118
+    }
+  ],
+  "runs": [
+    {
+      "video": "p30381636",
+      "frames": 624,
+      "tracks": 35,
+      "seconds": 137.6,
+      "fps": 4.53,
+      "vram": 481,
+      "temperature": 57
+    },
+    {
+      "video": "p30628022",
+      "frames": 367,
+      "tracks": 8,
+      "seconds": 49.38,
+      "fps": 7.43,
+      "vram": 994,
+      "temperature": 63
+    },
+    {
+      "video": "p5009674",
+      "frames": 525,
+      "tracks": 8,
+      "seconds": 23.03,
+      "fps": 22.8,
+      "vram": 481,
+      "temperature": 58
+    }
+  ],
+  "engine": "yolo-v9-s-608-license-plate-end2end / CUDAExecutionProvider",
+  "selection": [
+    {
+      "policy": "Quality top 18 (current)",
+      "plates": 22,
+      "confirmed": 11,
+      "exact": 17,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 209,
+      "reads": 579,
+      "character_accuracy": 0.95
+    },
+    {
+      "policy": "Evenly spaced 18",
+      "plates": 22,
+      "confirmed": 10,
+      "exact": 17,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 211,
+      "reads": 578,
+      "character_accuracy": 0.9591
+    },
+    {
+      "policy": "Time diverse 18",
+      "plates": 22,
+      "confirmed": 10,
+      "exact": 16,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 209,
+      "reads": 579,
+      "character_accuracy": 0.95
+    },
+    {
+      "policy": "Sharpest 18",
+      "plates": 22,
+      "confirmed": 8,
+      "exact": 13,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 201,
+      "reads": 579,
+      "character_accuracy": 0.9136
+    },
+    {
+      "policy": "Largest 18",
+      "plates": 22,
+      "confirmed": 11,
+      "exact": 17,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 209,
+      "reads": 579,
+      "character_accuracy": 0.95
+    },
+    {
+      "policy": "Quality top 9",
+      "plates": 22,
+      "confirmed": 11,
+      "exact": 15,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 200,
+      "reads": 371,
+      "character_accuracy": 0.9091
+    },
+    {
+      "policy": "Every detected frame",
+      "plates": 22,
+      "confirmed": 10,
+      "exact": 16,
+      "contradictions": 0,
+      "characters": 220,
+      "correct_characters": 208,
+      "reads": 1177,
+      "character_accuracy": 0.9455
+    }
+  ],
+  "training": [
+    {
+      "epoch": 1,
+      "map50": 0.9388,
+      "map5095": 0.5541,
+      "box_loss": 1.3161
+    },
+    {
+      "epoch": 2,
+      "map50": 0.9138,
+      "map5095": 0.5078,
+      "box_loss": 1.4365
+    },
+    {
+      "epoch": 3,
+      "map50": 0.9052,
+      "map5095": 0.485,
+      "box_loss": 1.4344
+    },
+    {
+      "epoch": 4,
+      "map50": 0.9716,
+      "map5095": 0.6005,
+      "box_loss": 1.2921
+    },
+    {
+      "epoch": 5,
+      "map50": 0.9931,
+      "map5095": 0.62,
+      "box_loss": 1.3031
+    },
+    {
+      "epoch": 6,
+      "map50": 0.9891,
+      "map5095": 0.6188,
+      "box_loss": 1.294
+    },
+    {
+      "epoch": 7,
+      "map50": 0.9156,
+      "map5095": 0.5236,
+      "box_loss": 1.3016
+    },
+    {
+      "epoch": 8,
+      "map50": 0.9942,
+      "map5095": 0.6407,
+      "box_loss": 1.2088
+    },
+    {
+      "epoch": 9,
+      "map50": 0.9736,
+      "map5095": 0.6293,
+      "box_loss": 1.2427
+    },
+    {
+      "epoch": 10,
+      "map50": 0.9961,
+      "map5095": 0.6565,
+      "box_loss": 1.1957
+    },
+    {
+      "epoch": 11,
+      "map50": 0.9969,
+      "map5095": 0.6474,
+      "box_loss": 1.2083
+    },
+    {
+      "epoch": 12,
+      "map50": 0.9973,
+      "map5095": 0.6571,
+      "box_loss": 1.2075
+    }
+  ]
+}

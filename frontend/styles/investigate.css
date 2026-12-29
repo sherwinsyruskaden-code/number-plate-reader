@@ -1,0 +1,448 @@
+.investigate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  grid-template-areas:
+    "stage inspector"
+    "timeline timeline"
+    "tracks tracks"
+    "now now";
+  gap: var(--gap);
+}
+.investigate > * {
+  min-width: 0;
+}
+.investigate .panel {
+  margin: 0;
+}
+.stage-column {
+  position: relative;
+  grid-area: stage;
+}
+/* The footage spills its own light around the player. */
+.spill {
+  position: absolute;
+  inset: 0 -6% -4%;
+  z-index: -1;
+  width: 112%;
+  height: 104%;
+  filter: blur(48px) saturate(1.5);
+  opacity: 0.32;
+  pointer-events: none;
+}
+[data-theme="dark"] .spill {
+  opacity: 0.6;
+}
+.toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+.toolbar > * {
+  pointer-events: auto;
+}
+.toolbar select {
+  min-width: 0;
+  max-width: 60%;
+  background: #04090bd9;
+  box-shadow: inset 0 0 0 1px #fff4;
+  color: #fff;
+}
+.toolbar .meta {
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #04090bc7;
+  color: #dfe8e5;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.player {
+  overflow: hidden;
+  border-radius: var(--r);
+  background: #050809;
+  box-shadow:
+    var(--deep-shadow),
+    0 0 0 1px var(--rim);
+}
+.stage {
+  position: relative;
+  width: 100%;
+  max-height: 46vh;
+}
+.stage > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stage svg {
+  pointer-events: none;
+}
+.stage g {
+  --tone: #b9c7c7;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.stage g.confirmed {
+  --tone: #5fe3ab;
+}
+.stage g.uncertain {
+  --tone: #ffa938;
+}
+.stage rect {
+  fill: transparent;
+  stroke: var(--tone);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.stage g:hover rect {
+  fill: #ffffff29;
+}
+.stage .selected rect {
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.stage text {
+  fill: #fff;
+  font-family: var(--plate);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  paint-order: stroke;
+  stroke: #04090be6;
+  stroke-width: 0.26em;
+}
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 62px;
+  padding: 8px 16px;
+  color: #eef3ef;
+  --muted: #c3d0cd;
+  --line-2: #fff5;
+}
+.transport button {
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+.transport button:hover:not(:disabled) {
+  background: #ffffff24;
+}
+.transport button.primary {
+  width: 46px;
+  min-height: 46px;
+  margin: 0 6px;
+  background: #f7e4cb;
+  color: #1c1509;
+}
+.transport button.primary:hover:not(:disabled) {
+  background: #fff3e0;
+}
+.transport output {
+  margin: 0 auto 0 14px;
+  font-size: 25px;
+  font-weight: 340;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+}
+.transport label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  margin-left: 14px;
+}
+.transport select {
+  background: #ffffff1a;
+  color: inherit;
+}
+.transport input[type="checkbox"]:checked {
+  background: #f7e4cb;
+  --action-ink: #1c1509;
+}
+
+/* The timeline: every sighting is a lamp that lights while the playhead passes it. */
+.timeline-panel {
+  grid-area: timeline;
+}
+.timeline-panel .segmented button {
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.zoom input {
+  width: 120px;
+}
+.zoom output {
+  width: 34px;
+  font-variant-numeric: tabular-nums;
+}
+/* Half a thumb wider at both ends, so the thumb and the playhead line up. */
+.timeline > input {
+  display: block;
+  width: calc(100% + 18px);
+  max-width: none;
+  height: 24px;
+  margin-left: -9px;
+}
+.timeline > input::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    90deg,
+    var(--accent) calc(9px + var(--part) * (100% - 18px)),
+    var(--line-2) 0
+  );
+}
+.scroller {
+  margin: 0 -8px;
+  padding: 0 8px 4px;
+  overflow-x: auto;
+}
+.zoomed {
+  position: relative;
+  min-width: 100%;
+}
+.ruler {
+  position: relative;
+  height: 30px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.ruler span {
+  position: absolute;
+  bottom: 4px;
+  padding-left: 7px;
+  color: var(--faint);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  box-shadow: -1px 0 0 var(--line-2);
+  pointer-events: none;
+}
+.lanes {
+  position: relative;
+  padding: 6px 0;
+  border-radius: 14px;
+  background: var(--well);
+}
+.lane {
+  position: relative;
+  height: 33px;
+}
+.span {
+  --lamp: var(--unreadable-lamp);
+  position: absolute;
+  top: 2px;
+  justify-content: flex-start;
+  min-height: 29px;
+  height: 29px;
+  padding: 0 9px;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--lamp) 26%, var(--solid));
+  box-shadow: inset 4px 0 0 var(--lamp);
+  font: 600 15px/1 var(--plate);
+  letter-spacing: 0.03em;
+  transition:
+    background 0.35s,
+    box-shadow 0.35s,
+    color 0.35s;
+}
+/* A sliver of a registration reads as a mistake, so short lamps stay blank. */
+@container (max-width: 34px) {
+  .span > span {
+    opacity: 0;
+  }
+}
+.span.confirmed {
+  --lamp: var(--confirmed-lamp);
+}
+.span.uncertain {
+  --lamp: var(--uncertain-lamp);
+}
+.span:hover:not(:disabled) {
+  z-index: 2;
+  background: color-mix(in srgb, var(--lamp) 50%, var(--solid));
+}
+.span.lit {
+  background: var(--lamp);
+  box-shadow:
+    inset 0 9px 9px -6px #fff9,
+    0 0 20px color-mix(in srgb, var(--lamp) 70%, transparent);
+  color: #0b1315;
+  transition-duration: 0.06s;
+}
+.span.lit.unreadable {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.span.selected {
+  z-index: 2;
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+.playhead {
+  position: absolute;
+  top: -26px;
+  bottom: 0;
+  z-index: 3;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  pointer-events: none;
+}
+.playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.playhead::after {
+  content: "";
+  position: absolute;
+  inset: 26px -46px 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent-soft),
+    transparent
+  );
+}
+.lane.reads {
+  height: 26px;
+}
+.lane.reads button {
+  position: absolute;
+  top: 1px;
+  width: 14px;
+  min-height: 24px;
+  margin-left: -7px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.lane.reads button::before {
+  content: "";
+  width: 5px;
+  height: 15px;
+  border-radius: 5px;
+  background: var(--accent);
+  transition: scale 0.3s var(--spring);
+}
+.lane.reads button:hover::before {
+  scale: 1.5 1.3;
+}
+
+.bin {
+  grid-area: tracks;
+}
+.now-panel {
+  grid-area: now;
+  min-height: 158px;
+}
+.tracklist,
+.chips {
+  display: flex;
+  gap: 10px;
+  margin: 0 -8px;
+  padding: 2px 8px 6px;
+  overflow-x: auto;
+}
+.tracklist li {
+  flex: 0 0 158px;
+}
+.tracklist button,
+.chips button {
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  width: 100%;
+  padding: 6px 6px 9px;
+  border-radius: 15px;
+  font-weight: 440;
+}
+.chips button {
+  flex: 0 0 auto;
+  width: auto;
+  padding: 10px 14px;
+}
+:is(.tracklist, .chips) button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.tracklist img {
+  width: 100%;
+  height: 52px;
+  border-radius: 10px;
+  background: #050809;
+  object-fit: contain;
+}
+.tracklist small,
+.chips small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.now-panel .empty {
+  padding: 14px;
+}
+.now-panel .chips {
+  min-height: 74px;
+}
+/* The inspector takes its height from the picture and scrolls inside it. */
+.inspector {
+  grid-area: inspector;
+  contain: size;
+}
+.inspector > .panel {
+  height: 100%;
+  overflow-y: auto;
+}
+.evidence-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 14px 0 8px;
+}
+.evidence-pair img {
+  height: 92px;
+}
+.readings button {
+  display: grid;
+  grid-template-columns: 52px 1fr 44px;
+  justify-items: start;
+  width: 100%;
+  min-height: 34px;
+  padding: 2px 10px;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 440;
+  font-variant-numeric: tabular-nums;
+}
+.readings button[aria-current] {
+  background: var(--accent-soft);
+}
+.readings span {
+  color: var(--faint);
+}
+.readings [aria-current] span {
+  color: inherit;
+}
